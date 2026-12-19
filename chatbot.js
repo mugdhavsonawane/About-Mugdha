@@ -11,7 +11,7 @@
       <span class="chatbot-launch-photo">
         <img src="assets/chatbot-dog.webp" alt="" />
       </span>
-      <span class="chatbot-invite">Ask me anything <span aria-hidden="true">↗</span></span>
+      <span class="chatbot-invite">Ask me anything!</span>
     </button>
 
     <!-- The left sidebar is hidden until the dog-photo button is clicked. -->
