@@ -18,7 +18,10 @@
     <aside id="chatbot-panel" class="chatbot-panel" aria-label="Portfolio chatbot" aria-hidden="true" inert>
       <!-- The panel header includes a smaller dog photo and close button. -->
       <header class="chatbot-header">
-        <img class="chatbot-header-photo" src="assets/chatbot-dog.webp" alt="" />
+        <!-- Use the same circular image structure as the closed launcher. -->
+        <span class="chatbot-header-photo">
+          <img src="assets/chatbot-dog.webp" alt="" />
+        </span>
         <div class="chatbot-heading">
           <strong>Ask about me</strong>
           <span>Portfolio chat preview</span>
