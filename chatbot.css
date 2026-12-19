@@ -69,11 +69,17 @@
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-  animation: chatbot-invite-pulse 1.8s ease-in-out 2;
 }
 
-/* Briefly pulse the label twice; it does not blink indefinitely. */
-@keyframes chatbot-invite-pulse {
+/* Continuously pulse the dog's photo and invitation together while the chat is closed. */
+body:not(.chatbot-open) .chatbot-launch-photo,
+body:not(.chatbot-open) .chatbot-invite {
+  animation: chatbot-launch-pulse 2s ease-in-out infinite;
+}
+
+/* Gently enlarge both launcher elements, then return to their normal size. */
+@keyframes chatbot-launch-pulse {
+  0%, 100% { transform: scale(1); }
   50% { transform: scale(1.045); }
 }
 
@@ -316,6 +322,7 @@ body.chatbot-open .chatbot-panel {
 /* Respect visitors who prefer reduced animation. */
 @media (prefers-reduced-motion: reduce) {
   .chatbot-panel,
+  .chatbot-launch-photo,
   .chatbot-invite,
   .site-header,
   .page,
