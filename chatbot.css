@@ -44,14 +44,15 @@
 
 /* Zoom into the original wide photograph without changing the image file. */
 .chatbot-launch-photo img,
-.chatbot-header-photo {
+.chatbot-header-photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 40%;
 }
-.chatbot-launch-photo img {
+.chatbot-launch-photo img,
+.chatbot-header-photo img {
   transform: scale(1.18);
 }
 
@@ -146,12 +147,19 @@ body.chatbot-open .chatbot-panel {
 }
 
 /* Enlarge the dog's photo in the open chat header, too. */
+/* Match the dog's photo size and border when the chatbot is closed. */
 .chatbot-header-photo {
-  width: 60px;
-  height: 60px;
-  flex: 0 0 60px;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
   border-radius: 50%;
-  border: 2px solid #466b55;
+  border: 3px solid #466b55;
+
+  /* Keep the enlarged image inside the circular border. */
+  display: block;
+  overflow: hidden;
+  background: #e7eee3;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 }
 
 /* Provide a title and a clear preview status without adding a character persona. */
@@ -331,6 +339,11 @@ body.chatbot-open .chatbot-panel {
     left: 0;
     font-size: 11px;
     padding: 6px 9px;
+  }
+  .chatbot-header-photo {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
   }
 }
 
