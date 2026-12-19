@@ -86,9 +86,15 @@ body:not(.chatbot-open) .chatbot-invite {
   }
 
   50% {
+    /* Slightly enlarge both elements. */
     transform: scale(1.05);
-    opacity: 0.82;
-    filter: brightness(1.2);
+
+    /* Keep them fully visible instead of fading. */
+    opacity: 1;
+
+    /* Brighten and add a soft glow. */
+    filter: brightness(1.4)
+            drop-shadow(0 0 10px rgba(235, 255, 220, 0.65));
   }
 }
 
