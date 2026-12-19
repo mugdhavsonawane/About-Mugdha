@@ -74,13 +74,22 @@
 /* Continuously pulse the dog's photo and invitation together while the chat is closed. */
 body:not(.chatbot-open) .chatbot-launch-photo,
 body:not(.chatbot-open) .chatbot-invite {
-  animation: chatbot-launch-pulse 2s ease-in-out infinite;
+    animation: chatbot-attention 2.2s ease-in-out infinite;
 }
 
-/* Gently enlarge both launcher elements, then return to their normal size. */
-@keyframes chatbot-launch-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.045); }
+/* Combine a gentle size increase with a subtle flash. */
+@keyframes chatbot-attention {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.82;
+    filter: brightness(1.2);
+  }
 }
 
 /* Hide the launcher while the large chat panel is open. */
