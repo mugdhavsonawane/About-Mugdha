@@ -1,0 +1,301 @@
+/* The chatbot uses the existing site's peach, orange and green colors. */
+:root {
+  --chatbot-width: 380px;
+}
+
+/* Keep all chatbot elements consistent with the site's border-box sizing. */
+.chatbot-launch,
+.chatbot-launch *,
+.chatbot-panel,
+.chatbot-panel * {
+  box-sizing: border-box;
+}
+
+/* Show the dog's face in the top-left corner on every page. */
+.chatbot-launch {
+  position: fixed;
+  top: 17px;
+  left: 18px;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: #0b1220;
+  cursor: pointer;
+}
+
+/* The orange ring makes the photographic button stand out. */
+.chatbot-launch-photo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  overflow: hidden;
+  border: 3px solid var(--accent, #ff7a18);
+  border-radius: 50%;
+  background: #f5c9b0;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Zoom into the original wide photograph without changing the image file. */
+.chatbot-launch-photo img,
+.chatbot-header-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.chatbot-launch-photo img {
+  transform: scale(1.18);
+}
+
+/* A small animated label explains that the dog photo opens a chat. */
+.chatbot-invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(42, 20, 0, 0.15);
+  border-radius: 999px;
+  padding: 9px 13px;
+  background: var(--panel, #f5c9b0);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: chatbot-invite-pulse 1.8s ease-in-out 2;
+}
+
+/* Briefly pulse the label twice; it does not blink indefinitely. */
+@keyframes chatbot-invite-pulse {
+  50% { transform: scale(1.045); }
+}
+
+/* Hide the launcher while the large chat panel is open. */
+body.chatbot-open .chatbot-launch {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The sidebar sits on the left and slides into view when opened. */
+.chatbot-panel {
+  position: fixed;
+  z-index: 220;
+  inset: 0 auto 0 0;
+  width: var(--chatbot-width);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 2px solid rgba(42, 20, 0, 0.18);
+  background: var(--panel, #f5c9b0);
+  color: var(--panel-ink, #0b1220);
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.22);
+  transform: translateX(-101%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 250ms ease, visibility 250ms;
+}
+
+/* Revealing the panel also enables its controls. */
+body.chatbot-open .chatbot-panel {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Keep the chat heading and close button together at the top. */
+.chatbot-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid rgba(11, 18, 32, 0.14);
+}
+
+/* Repeat the dog photo in the panel header, cropped circularly. */
+.chatbot-header-photo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  border: 2px solid var(--accent, #ff7a18);
+}
+
+/* Provide a title and a clear preview status without adding a character persona. */
+.chatbot-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.chatbot-heading strong { font-size: 18px; }
+.chatbot-heading span { font-size: 12px; opacity: 0.7; }
+
+/* The close button restores the original page width. */
+.chatbot-close {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(11, 18, 32, 0.15);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  color: inherit;
+  font: inherit;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Let messages scroll independently from the rest of the page. */
+.chatbot-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+
+/* Bot messages are light; visitor messages use the site's orange accent. */
+.chatbot-message {
+  max-width: 88%;
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.chatbot-message--bot {
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom-left-radius: 4px;
+}
+.chatbot-message--user {
+  align-self: flex-end;
+  background: var(--accent, #ff7a18);
+  color: #2a1400;
+  border-bottom-right-radius: 4px;
+}
+
+/* The message input remains attached to the bottom of the panel. */
+.chatbot-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  flex: 0 0 auto;
+  padding: 14px 16px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(11, 18, 32, 0.14);
+}
+
+/* The textarea supports Enter to send and Shift+Enter for a new line. */
+.chatbot-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  max-height: 120px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid rgba(11, 18, 32, 0.22);
+  border-radius: 14px;
+  background: #fff8f3;
+  color: #0b1220;
+  font: inherit;
+  font-size: 14px;
+}
+
+/* The circular send button has the same orange treatment as the site buttons. */
+.chatbot-send {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent, #ff7a18);
+  color: #2a1400;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* Make the text-input label accessible without showing extra text. */
+.chatbot-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* On desktop, the header, page content and footer share the space to the right. */
+@media (min-width: 901px) {
+  body.chatbot-open .site-header {
+    left: calc(var(--chatbot-width) + 18px);
+    transition: left 250ms ease;
+  }
+  body.chatbot-open .page,
+  body.chatbot-open .site-footer {
+    width: calc(100% - var(--chatbot-width));
+    max-width: none;
+    margin-left: var(--chatbot-width);
+    margin-right: 0;
+  }
+  .site-header,
+  .page,
+  .site-footer {
+    transition: margin-left 250ms ease, width 250ms ease, left 250ms ease;
+  }
+}
+
+/* Reflow home and project cards instead of squeezing them when space is tight. */
+@media (min-width: 901px) and (max-width: 1330px) {
+  body.chatbot-open .page--home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.chatbot-open .card-grid--dense {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.chatbot-open .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile uses a full-screen drawer so the page isn't pushed off-screen. */
+@media (max-width: 900px) {
+  .chatbot-panel { width: 100%; }
+  body.chatbot-open { overflow: hidden; }
+  .chatbot-launch { top: 14px; left: 14px; }
+  .chatbot-launch-photo { width: 52px; height: 52px; flex-basis: 52px; }
+  .chatbot-invite {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+}
+
+/* Respect visitors who prefer reduced animation. */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-panel,
+  .chatbot-invite,
+  .site-header,
+  .page,
+  .site-footer {
+    transition: none !important;
+    animation: none !important;
+  }
+}
