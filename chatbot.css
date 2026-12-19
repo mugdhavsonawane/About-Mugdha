@@ -259,10 +259,8 @@ body.chatbot-open .chatbot-panel {
     transform: translateX(calc(var(--chatbot-occupied) / 2));
   }
 
-  /* Stack the two existing home-page panels whenever the chat is open. */
-  body.chatbot-open .page--home {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  /* Keep the site's existing two-column Home layout when the chat opens. */
+  /* No grid override is needed: style.css already defines the Home layout. */
 
   /* Smoothly reposition the site while leaving its normal layout untouched. */
   .site-header,
