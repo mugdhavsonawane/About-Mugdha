@@ -11,7 +11,7 @@
       <span class="chatbot-launch-photo">
         <img src="assets/chatbot-dog.webp" alt="" />
       </span>
-      <span class="chatbot-invite">Ask me anything!</span>
+      <span class="chatbot-invite">Ask me questions about Mugdha!</span>
     </button>
 
     <!-- The left sidebar is hidden until the dog-photo button is clicked. -->
@@ -23,7 +23,7 @@
           <img src="assets/chatbot-dog.webp" alt="" />
         </span>
         <div class="chatbot-heading">
-          <strong>Ask about me</strong>
+          <strong>Ask about Mugdha!</strong>
           <span>Portfolio chat preview</span>
         </div>
         <button id="chatbot-close" class="chatbot-close" type="button" aria-label="Close chatbot">×</button>
