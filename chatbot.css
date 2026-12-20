@@ -61,15 +61,19 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border: 1px solid rgba(42, 20, 0, 0.15);
   border-radius: 999px;
   padding: 9px 13px;
-  background: #eff1e8;
-  color: #25372c;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
+
+  /* Apply the same frosted-glass blur. */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 /* Continuously pulse the dog's photo and invitation together while the chat is closed. */
